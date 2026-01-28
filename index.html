@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhojnalay - Food Delivery</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .restaurant-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .restaurant-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center">
+                    <i class="fas fa-utensils text-white text-xl"></i>
+                </div>
+                <span class="text-2xl font-bold text-gray-900">Bhojnalay</span>
+            </div>
+            <div class="flex space-x-6">
+                <a href="#" class="text-gray-700 hover:text-orange-500">Home</a>
+                <a href="#" class="text-gray-700 hover:text-orange-500">Restaurants</a>
+                <a href="#" class="text-gray-700 hover:text-orange-500">Offers</a>
+                <a href="#" class="text-gray-700 hover:text-orange-500">Orders</a>
+                <button class="bg-orange-500 text-white px-6 py-2 rounded-full hover:bg-orange-600">
+                    Sign In
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-bg text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl font-bold mb-6">Craving something delicious?</h1>
+            <p class="text-xl mb-8">Order food from your favorite restaurants delivered to your doorstep</p>
+            <div class="max-w-2xl mx-auto">
+                <div class="flex bg-white rounded-full p-2">
+                    <input type="text" 
+                           placeholder="Enter your delivery address" 
+                           class="flex-grow px-6 py-3 rounded-full text-gray-900 focus:outline-none">
+                    <button class="bg-orange-500 text-white px-8 py-3 rounded-full hover:bg-orange-600">
+                        Find Food
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Restaurants Section -->
+    <div class="container mx-auto px-4 py-12">
+        <h2 class="text-3xl font-bold mb-8">Popular Restaurants Near You</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="restaurants-container">
+            <!-- Restaurants will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="bg-gray-100 py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Why Choose Bhojnalay?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shipping-fast text-orange-500 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Fast Delivery</h3>
+                    <p class="text-gray-600">Get your food delivered in 30 minutes or less</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-utensils text-orange-500 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Fresh Food</h3>
+                    <p class="text-gray-600">Quality ingredients from trusted restaurants</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-orange-500 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Safe Delivery</h3>
+                    <p class="text-gray-600">Contactless delivery for your safety</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-utensils text-white"></i>
+                        </div>
+                        <span class="text-2xl font-bold">Bhojnalay</span>
+                    </div>
+                    <p class="text-gray-400">Delivering happiness to your doorstep</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">About Us</a></li>
+                        <li><a href="#" class="hover:text-white">Careers</a></li>
+                        <li><a href="#" class="hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Terms & Conditions</a></li>
+                        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-orange-500">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-orange-500">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-orange-500">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Bhojnalay. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Load restaurants from API
+        async function loadRestaurants() {
+            try {
+                const response = await fetch('http://localhost:5000/api/restaurants');
+                const restaurants = await response.json();
+                
+                const container = document.getElementById('restaurants-container');
+                container.innerHTML = '';
+                
+                restaurants.forEach(restaurant => {
+                    const card = `
+                        <div class="restaurant-card bg-white rounded-lg shadow-md overflow-hidden">
+                            <img src="${restaurant.image}" 
+                                 alt="${restaurant.name}" 
+                                 class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="text-xl font-bold">${restaurant.name}</h3>
+                                    <span class="bg-green-100 text-green-800 text-sm font-semibold px-2 py-1 rounded">
+                                        ${restaurant.rating} ★
+                                    </span>
+                                </div>
+                                <p class="text-gray-600 mb-2">${restaurant.cuisine}</p>
+                                <p class="text-gray-500">${restaurant.deliveryTime}</p>
+                                <button class="mt-4 w-full bg-orange-500 text-white py-2 rounded-lg hover:bg-orange-600">
+                                    View Menu
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    container.innerHTML += card;
+                });
+            } catch (error) {
+                console.error('Error loading restaurants:', error);
+                // Fallback to static data
+                document.getElementById('restaurants-container').innerHTML = `
+                    <div class="col-span-3 text-center py-12">
+                        <p class="text-gray-500">Unable to load restaurants. Starting server...</p>
+                        <p class="text-sm text-gray-400 mt-2">Run: node server.js in terminal</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', loadRestaurants);
+    </script>
+</body>
+</html>
